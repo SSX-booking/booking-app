@@ -7,6 +7,7 @@ import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import mate.academy.bookingapp.dto.payment.CreatePaymentRequestDto;
 import mate.academy.bookingapp.dto.payment.PaymentResponseDto;
+import mate.academy.bookingapp.exception.PaymentProcessingException;
 import mate.academy.bookingapp.model.Payment;
 import mate.academy.bookingapp.model.PaymentStatus;
 import mate.academy.bookingapp.model.User;
@@ -98,7 +99,7 @@ public class PaymentController {
         Payment payment = paymentService.findById(paymentId);
 
         if (payment.getStatus() != PaymentStatus.EXPIRED) {
-            throw new IllegalStateException("Only expired payments can be renewed.");
+            throw new PaymentProcessingException("Only expired payments can be renewed.");
         }
         String newSessionUrl = paymentService.createPayment(
                 payment.getBooking().getId(),
