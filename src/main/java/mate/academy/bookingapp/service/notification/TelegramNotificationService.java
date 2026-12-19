@@ -3,6 +3,7 @@ package mate.academy.bookingapp.service.notification;
 import io.github.cdimascio.dotenv.Dotenv;
 import java.util.HashMap;
 import java.util.Map;
+import mate.academy.bookingapp.exception.ParameterMissingException;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -24,7 +25,8 @@ public class TelegramNotificationService implements NotificationService {
         this.chatId = dotenv.get("TELEGRAM_CHAT_ID");
 
         if (botToken == null || chatId == null) {
-            throw new RuntimeException("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID in .env");
+            throw new ParameterMissingException("Missing TELEGRAM_BOT_TOKEN "
+                    + "or TELEGRAM_CHAT_ID in .env");
         }
 
         this.telegramApiUrl = "https://api.telegram.org/bot" + botToken + "/sendMessage";
