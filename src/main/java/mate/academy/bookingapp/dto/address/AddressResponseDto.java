@@ -1,9 +1,15 @@
 package mate.academy.bookingapp.dto.address;
 
 import java.math.BigDecimal;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class AddressResponseDto {
     private Long id;
     private String street;
