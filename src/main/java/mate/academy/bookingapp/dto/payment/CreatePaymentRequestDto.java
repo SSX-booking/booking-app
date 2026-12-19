@@ -1,9 +1,15 @@
 package mate.academy.bookingapp.dto.payment;
 
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class CreatePaymentRequestDto {
     @NotNull(message = "Booking id cannot be null")
     private Long bookingId;

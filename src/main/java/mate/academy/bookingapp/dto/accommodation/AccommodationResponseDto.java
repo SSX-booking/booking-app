@@ -2,11 +2,17 @@ package mate.academy.bookingapp.dto.accommodation;
 
 import java.math.BigDecimal;
 import java.util.List;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import mate.academy.bookingapp.dto.address.AddressResponseDto;
 import mate.academy.bookingapp.model.AccommodationType;
 
-@Data
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class AccommodationResponseDto {
     private Long id;
     private String name;

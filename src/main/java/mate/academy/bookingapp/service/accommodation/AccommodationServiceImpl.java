@@ -57,7 +57,9 @@ public class AccommodationServiceImpl implements AccommodationService {
     public AccommodationResponseDto updateById(Long id, CreateAccommodationRequestDto request) {
         Accommodation accommodation = accommodationRepository.findById(id).orElseThrow(
                 () -> new EntityNotFoundException("Accommodation not found with id: " + id));
-        return accommodationMapper.toAccommodationDto(accommodationRepository.save(accommodation));
+        return accommodationMapper.toAccommodationDto(
+                accommodationRepository.save(accommodationMapper.toAccommodation(request))
+        );
     }
 
     @Override
